@@ -1,0 +1,20 @@
+{
+  "name": "حافظ — متابعة حفظ ومراجعة القرآن",
+  "short_name": "حافظ",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f5132",
+  "description": "سجّل ما حفظته من القرآن، وراجع كل يوم بالتباعد المناسب، وتابع نسبة إتمامك. يشتغل بدون إنترنت.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
