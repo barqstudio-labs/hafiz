@@ -24,6 +24,15 @@
   }
 
   var AR_D = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  // يحوّل أي أرقام لاتينية يكتبها المستخدم إلى أرقام عربية أثناء الكتابة
+  function arabizeDigits(el) {
+    el.addEventListener('input', function () {
+      var v = el.value.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+      if (v !== el.value) el.value = v;
+    });
+    return el;
+  }
+
   function ar(n) {
     return String(n).replace(/[0-9]/g, function (d) { return AR_D[+d]; });
   }
@@ -136,8 +145,8 @@
     var sel = h('select', { id: 'fSurah', class: 'input' }, C.SURAH_NAMES.map(function (n, i) {
       return h('option', { value: String(i + 1), text: ar(i + 1) + ' — ' + n });
     }));
-    var from = h('input', { id: 'fFrom', class: 'input', type: 'text', inputmode: 'numeric', maxlength: '3', value: ar(1) });
-    var to = h('input', { id: 'fTo', class: 'input', type: 'text', inputmode: 'numeric', maxlength: '3', value: ar(1) });
+    var from = arabizeDigits(h('input', { id: 'fFrom', class: 'input', type: 'text', inputmode: 'numeric', maxlength: '3', value: ar(1) }));
+    var to = arabizeDigits(h('input', { id: 'fTo', class: 'input', type: 'text', inputmode: 'numeric', maxlength: '3', value: ar(1) }));
     var hint = h('div', { class: 'muted small', id: 'fHint', text: '' });
     function syncHint() {
       var n = +sel.value;
