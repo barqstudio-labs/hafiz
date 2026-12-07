@@ -134,30 +134,29 @@
     var wrap = h('section', {}, []);
     wrap.appendChild(h('h2', { class: 'h2', text: 'حفظ جديد' }));
     var sel = h('select', { id: 'fSurah', class: 'input' }, C.SURAH_NAMES.map(function (n, i) {
-      return h('option', { value: String(i + 1), text: (i + 1) + ' — ' + n });
+      return h('option', { value: String(i + 1), text: ar(i + 1) + ' — ' + n });
     }));
-    var from = h('input', { id: 'fFrom', class: 'input', type: 'number', min: '1', value: '1', inputmode: 'numeric' });
-    var to = h('input', { id: 'fTo', class: 'input', type: 'number', min: '1', value: '1', inputmode: 'numeric' });
+    var from = h('input', { id: 'fFrom', class: 'input', type: 'text', inputmode: 'numeric', maxlength: '3', value: ar(1) });
+    var to = h('input', { id: 'fTo', class: 'input', type: 'text', inputmode: 'numeric', maxlength: '3', value: ar(1) });
     var hint = h('div', { class: 'muted small', id: 'fHint', text: '' });
     function syncHint() {
       var n = +sel.value;
       var max = C.AYAHS[n - 1];
-      from.setAttribute('max', String(max));
-      to.setAttribute('max', String(max));
       hint.textContent = 'سورة ' + C.SURAH_NAMES[n - 1] + ' فيها ' + ar(max) + ' آية.';
     }
     sel.addEventListener('change', function () {
       var max = C.AYAHS[+sel.value - 1];
-      to.value = String(max);
-      if (+from.value > max) from.value = '1';
+      to.value = ar(max);
+      var fv = C.toInt(from.value);
+      if (!(fv >= 1 && fv <= max)) from.value = ar(1);
       syncHint();
     });
     syncHint();
-    to.value = String(C.AYAHS[0]);
+    to.value = ar(C.AYAHS[0]);
     var err = h('p', { class: 'err', id: 'formErr', text: '' });
     var form = h('form', { class: 'card', id: 'addForm', onsubmit: function (ev) {
       ev.preventDefault();
-      var r = C.addEntry(state, { surah: +sel.value, from: parseInt(from.value, 10), to: parseInt(to.value, 10) });
+      var r = C.addEntry(state, { surah: +sel.value, from: C.toInt(from.value), to: C.toInt(to.value) });
       if (!r.ok) { err.textContent = r.error; return; }
       save();
       flash = 'تم تسجيل ' + surahLabel(r.entry.surah) + ' — ' + rangeLabel(r.entry) + '.';

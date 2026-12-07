@@ -152,5 +152,10 @@ eq(mixed.state.entries.length, 1, 'المكرر والغلط اترفضوا');
 eq(mixed.state.entries[0].box, 5, 'الصندوق اتظبط على الأخير');
 eq(Object.keys(mixed.state.days).length, 1, 'الأيام الغلط اترفضت');
 
+eq(C.toInt('٥'), 5, 'الأرقام العربية بتتحول');
+eq(C.toInt('1٥'), 15, 'المختلط بيتحول');
+eq(C.toInt(7), 7, 'الرقم الصحيح زي ما هو');
+ok(isNaN(C.toInt('')), 'الفاضي NaN');
+
 console.log(pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }
