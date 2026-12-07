@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حافظ — متابعة حفظ ومراجعة القرآن</title>
+<meta name="description" content="سجّل ما حفظته من القرآن، وراجع كل يوم بالتباعد المناسب، وتابع نسبة إتمامك. يشتغل بدون إنترنت وبدون حساب.">
+<meta name="theme-color" content="#0f5132">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="32" height="32">
+      <div>
+        <b>حافظ</b>
+        <span class="muted small">متابعة الحفظ والمراجعة</span>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-go="home" type="button">الرئيسية</button>
+      <button class="tab" data-go="add" type="button">حفظ جديد</button>
+      <button class="tab" data-go="review" type="button">مراجعة اليوم</button>
+      <button class="tab" data-go="backup" type="button">نسخة احتياطية</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap foot">
+  <p class="muted small">البيانات محفوظة على جهازك فقط ولا تُرسل لأي مكان.</p>
+</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
