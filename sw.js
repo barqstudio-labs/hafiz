@@ -1,4 +1,4 @@
-var CACHE = 'hafiz-v8';
+var CACHE = 'hafiz-v9';
 var PREFIX = 'hafiz-';
 var ASSETS = ['./nawa.js', './', 'index.html', 'styles.css', 'app.js', 'core.js', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', function (e) {
