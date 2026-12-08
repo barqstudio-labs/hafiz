@@ -1,4 +1,4 @@
-var CACHE = 'hafiz-v5';
+var CACHE = 'hafiz-v6';
 var FILES = ['./nawa.js', './', 'index.html', 'styles.css', 'app.js', 'core.js', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
