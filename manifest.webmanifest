@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0f5132",
+  "background_color": "#f5f1ea",
+  "theme_color": "#024c20",
   "description": "سجّل ما حفظته من القرآن، وراجع كل يوم بالتباعد المناسب، وتابع نسبة إتمامك. يشتغل بدون إنترنت.",
   "icons": [
     {
