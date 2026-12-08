@@ -43,6 +43,8 @@
 
   // ٥ -> "٥ أيام"، ٢ -> "يومين"، ١ -> "يوم"
   function daysPhrase(n) {
+    n = Math.abs(Math.trunc(Number(n) || 0));
+    if (n === 0) return 'لا أيام';
     if (n === 1) return 'يوم';
     if (n === 2) return 'يومين';
     if (n >= 3 && n <= 10) return n + ' أيام';
