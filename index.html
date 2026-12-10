@@ -102,5 +102,6 @@
   <script src="nawa.js"></script>
   <script src="core.js"></script>
   <script src="app.js"></script>
+<script>(function(){function go(){var b=[].slice.call(document.querySelectorAll('button.primary')).filter(function(x){return (x.textContent||'').indexOf('مراجعة اليوم')>-1;})[0];if(!b)return;var row=b.closest('.row');if(row&&!row.classList.contains('saghar-sticky'))row.classList.add('saghar-sticky');}if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);setTimeout(go,1500);})();</script>
 </body>
 </html>
