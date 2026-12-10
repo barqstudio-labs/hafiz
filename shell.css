@@ -2,3 +2,10 @@
 :root { --header-h: 60px; }
 .topbar { min-height: var(--header-h); }
 .card { border-radius: var(--r-xl); padding: var(--s-4); }
+/* المحور ٤ — شريط سفلي ثابت فيه «مراجعة اليوم» */
+.row.saghar-sticky { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; margin: 0;
+  height: 64px; box-sizing: border-box; display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--line); }
+.row.saghar-sticky .primary { min-height: 44px; flex: 1 1 auto; }
+main { padding-bottom: 72px; }
